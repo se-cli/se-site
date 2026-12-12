@@ -199,7 +199,7 @@ se-cli ships with commands grouped into categories by concern. Session-level com
 | `-s=<name>` | Use named session |
 | `--browser=chrome\|edge\|firefox` | Browser selection (default: auto-detect Edge → Chrome → Firefox) |
 | `--headed` | Show browser window (default: headless) |
-| `--cdp=<url>` | Attach to running Chrome via CDP |
+| `--cdp=<host:port>` | Attach to running Chrome via CDP |
 | `--profile=<path>` | Persistent user data directory (v0.2) |
 | `--persistent` | Auto-assign a persistent userDataDir (v0.2) |
 | `--depth=<N>` | Limit aria snapshot recursion (default: 50) |
