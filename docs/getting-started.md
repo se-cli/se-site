@@ -105,16 +105,24 @@ se-cli -s=firefox close
 
 ### CDP Attach
 
-```bash
-# Start Chrome with debugging
-google-chrome --remote-debugging-port=9222
+In one terminal, start Chrome with a separate profile. Starting with Chrome 136, [remote debugging requires a non-default user data directory](https://developer.chrome.com/blog/remote-debugging-port).
 
-# Attach to running browser
-se-cli open --cdp=http://localhost:9222
+```bash
+profile_dir="$(mktemp -d)"
+google-chrome --remote-debugging-address=127.0.0.1 \
+  --remote-debugging-port=9222 --user-data-dir="$profile_dir"
+```
+
+In a second terminal, attach to the existing Chrome session. Use `tab-select <index>` if the tab you want is not selected.
+
+```bash
+se-cli open --cdp=127.0.0.1:9222
+se-cli tab-list
 se-cli snapshot
-se-cli screenshot --filename=debug.png
 se-cli close
 ```
+
+Pass the debugger address as `host:port`. For Selenium Grid, use the separate `--endpoint` option with a WebDriver URL. If your browser host instead gives you a browser-level `wss://` URL, connect with a direct CDP client such as Playwright’s `connectOverCDP()`. [This virtual browser guide](https://cloudbrowser.tv/virtual-browser#virtual-browser-automation) shows where to get that kind of URL.
 
 ### Shell Scripting
 

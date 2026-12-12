@@ -198,7 +198,7 @@ se-cli 内置的命令分为多个类别。会话级命令在 CLI 进程中运�
 | `-s=<name>` | 使用命名的会话 |
 | `--browser=chrome\|edge\|firefox` | 浏览器选择（默认：chrome） |
 | `--headed` | 显示浏览器窗口（默认：无头） |
-| `--cdp=<url>` | 通过 CDP 附加到正在运行的 Chrome |
+| `--cdp=<host:port>` | 通过 CDP 附加到正在运行的 Chrome |
 | `--profile=<path>` | 持久化用户数据目录（v0.2） |
 | `--persistent` | 自动分配一个持久的 userDataDir（v0.2） |
 | `--depth=<N>` | 限制 aria 快照递归深度（默认：50） |

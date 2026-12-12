@@ -67,7 +67,7 @@ Selenium MCP 每次调用会加载约 5KB 的工具 schema，并返回完整的�
 
 ### 支持哪些浏览器？
 
-Chrome、Edge 和 Firefox 在无头和有头模式下均得到完整支持。Chrome 和 Edge 还支持通过 `--cdp=<url>` 进行 CDP 附加。Safari（`--browser=safari`）和 Edge IE 模式（`--browser=edge-ie`）计划在 v0.10 中提供。
+Chrome、Edge 和 Firefox 在无头和有头模式下均得到完整支持。Chrome 和 Edge 还支持通过 `--cdp=<host:port>` 进行 CDP 附加。Safari（`--browser=safari`）和 Edge IE 模式（`--browser=edge-ie`）计划在 v0.10 中提供。
 
 ### 我需要单独安装浏览器驱动吗？
 

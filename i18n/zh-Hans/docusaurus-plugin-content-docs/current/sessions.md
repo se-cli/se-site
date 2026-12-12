@@ -40,16 +40,24 @@ se-cli -s=firefox close
 
 ### CDP 附加
 
-```bash
-# 以调试模式启动 Chrome
-google-chrome --remote-debugging-port=9222
+在一个终端中，使用独立的配置目录启动 Chrome。从 Chrome 136 起，[远程调试需要非默认的用户数据目录](https://developer.chrome.com/blog/remote-debugging-port)。
 
-# 附加到正在运行的浏览器
-se-cli open --cdp=http://localhost:9222
+```bash
+profile_dir="$(mktemp -d)"
+google-chrome --remote-debugging-address=127.0.0.1 \
+  --remote-debugging-port=9222 --user-data-dir="$profile_dir"
+```
+
+在另一个终端中连接正在运行的 Chrome。如果当前标签页不是目标标签页，用 `tab-select <index>` 切换。
+
+```bash
+se-cli open --cdp=127.0.0.1:9222
+se-cli tab-list
 se-cli snapshot
-se-cli screenshot --filename=debug.png
 se-cli close
 ```
+
+调试地址使用 `host:port` 格式。连接 Selenium Grid 时，使用 `--endpoint` 并传入 WebDriver URL。
 
 ## 持久化配置文件
 
